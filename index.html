@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-view="list">
+
+  <aside class="side">
+    <div class="bar">
+      <b>📝 Notes</b>
+      <div class="bt">
+        <button id="theme" class="ic" aria-label="Toggle light or dark">◐</button>
+        <button id="menu" class="ic" aria-label="More">⋯</button>
+      </div>
+    </div>
+    <div class="more" id="more" hidden>
+      <button id="export">⬇ Export backup</button>
+      <button id="importBtn">⬆ Import backup</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Search notes…" aria-label="Search notes">
+    <button class="new" id="new">＋ New note</button>
+    <div class="list" id="list"></div>
+    <p class="count" id="count"></p>
+  </aside>
+
+  <section class="editor" id="editor">
+    <div class="empty" id="empty"><div style="font-size:3rem">🗒️</div><p>Select a note or create a new one.</p></div>
+    <div class="edit" id="edit" hidden>
+      <div class="etop">
+        <button class="ic back" id="back" aria-label="Back to notes">←</button>
+        <div class="colors" id="colors"></div>
+        <div class="bt"><button class="ic" id="pin" aria-label="Pin note">📌</button><button class="ic" id="del" aria-label="Delete note">🗑️</button></div>
+      </div>
+      <input class="title" id="title" placeholder="Title" aria-label="Note title">
+      <textarea class="body" id="body" placeholder="Start typing…" aria-label="Note text"></textarea>
+      <div class="foot"><span id="words"></span><span id="saved">Saved</span></div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="undo">Undo</button></div>
+<script src="script.js"></script>
+</body>
+</html>
